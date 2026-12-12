@@ -22,7 +22,7 @@ xls_path = './born/縣市出生按生母五齡組(按發生)(96).xls'
 xls = pd.ExcelFile(xls_path, engine='xlrd')
 all_rows = []
 
-for sheet in [str(y) for y in range(102, 114)]:
+for sheet in [str(y) for y in range(102, 115)]:
     if sheet not in xls.sheet_names:
         continue
     df = pd.read_excel(xls_path, sheet_name=sheet, header=None, engine='xlrd')
@@ -73,7 +73,7 @@ for city in custom_order:
 
 ax.set_xlabel('年度', fontsize=12)
 ax.set_ylabel('出生人數', fontsize=12)
-ax.set_title('2013-2024年 各縣市出生人數變化', fontsize=14)
+ax.set_title('2013-2025年 各縣市出生人數變化', fontsize=14)
 ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left', fontsize='small')
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{int(x):,}'))
 plt.tight_layout()
@@ -99,5 +99,5 @@ def on_add(sel):
     )
     sel.annotation.get_bbox_patch().set(fc='white', alpha=0.9)
 
-plt.savefig('./born/出生人數2013-2024.png', dpi=300, bbox_inches='tight')
+plt.savefig('./born/出生人數2013-2025.png', dpi=300, bbox_inches='tight')
 plt.show()

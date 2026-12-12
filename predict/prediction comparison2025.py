@@ -8,20 +8,20 @@ import mplcursors
 
 # 讀取檔案
 df_actual = pd.read_csv("./total/縣市人口總數-歷年.csv")
-df_forecast_raw = pd.read_csv("./predict/2024-人口預測.csv")
+df_forecast_raw = pd.read_csv("./predict/2025-人口預測.csv")
 # print(df_forecast.iloc[2][0])
-# 處理實際人口（最後一欄是2024年人口）
+# 處理實際人口（最後一欄是2025年人口）
 actual_cities = []
 actual_pops = []
 
-#讀取2024年實際人口數
+#讀取2025年實際人口數
 for i in range(len(df_actual)):
     city = df_actual.iloc[i][0]
     pop = df_actual.iloc[i][-2]
     actual_cities.append(city)
     actual_pops.append(pop)
 
-df_actual_2024 = pd.DataFrame({
+df_actual_2025 = pd.DataFrame({
     '縣市': actual_cities,
     '實際人口': actual_pops
 })
@@ -46,7 +46,7 @@ for i in range(1, len(df_forecast_raw), 2):
 df_forecast = pd.DataFrame(forecast_data, columns=['縣市', '模型', '預測人口'])
 
 # 合併實際與預測
-df_merge = df_forecast.merge(df_actual_2024, on='縣市', how='inner')
+df_merge = df_forecast.merge(df_actual_2025, on='縣市', how='inner')
 
 # 計算誤差指標
 df_merge['MAE'] = abs(df_merge['預測人口'] - df_merge['實際人口'])
@@ -78,7 +78,7 @@ for model in df_merge['模型'].unique():
     print(f"MAPE: {mape:.2f}%")
 
 # 將結果輸出為 CSV
-df_merge.to_csv("./predict/人口預測誤差比較-2024.csv", index=False, encoding='utf-8')
+df_merge.to_csv("./predict/人口預測誤差比較-2025.csv", index=False, encoding='utf-8')
 
 # 設定中文字型
 fontManager.addfont("ChineseFont.ttf")
@@ -87,7 +87,7 @@ mlp.rc("font", family="ChineseFont")
 # 準備資料（根據 df_merge）
 linear_pred = df_merge[df_merge['模型'] == 'LinearRegression'].sort_values('縣市')
 rf_pred = df_merge[df_merge['模型'] == 'RandomForest'].sort_values('縣市')
-actual = df_actual_2024.copy()
+actual = df_actual_2025.copy()
 actual = actual.set_index('縣市').loc[linear_pred['縣市']].reset_index()
 
 labels = linear_pred['縣市'].tolist()
@@ -117,5 +117,5 @@ def on_add(sel):
     sel.annotation.set(text=f"{model}\n縣市:{x_label}\n人口: {int(y):}（萬）")
 
 # 儲存圖片
-plt.savefig("./predict/人口預測比較圖-2024.png", dpi=300)
+plt.savefig("./predict/人口預測比較圖-2025.png", dpi=300)
 plt.show()

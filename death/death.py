@@ -18,7 +18,7 @@ xls = pd.ExcelFile("./death/縣市死亡人口按五齡組(按發生)(96).xls")
 all_data = pd.DataFrame()
 
 # 依序讀取工作表
-for year in range(2015, 2025):  # 2015-2024年
+for year in range(2015, 2026):  # 2015-2024年
     sheet_name = str(year-1911)
     df = xls.parse(sheet_name)
 
@@ -44,7 +44,7 @@ mlp.rc("font",family="ChineseFont") #設定使用這個字體
 
 # 畫圖
 all_data.set_index("縣市").T.plot(figsize=(12, 8), marker='o')
-plt.title("2015~2024年各縣市死亡人數")
+plt.title("2015~2025年各縣市死亡人數")
 plt.xlabel("年份")
 plt.ylabel("死亡人數")
 plt.grid(True)
@@ -61,11 +61,11 @@ def on_add(sel):
     sel.annotation.set_text(f"{city}\n死亡人數: {int(y)}")
 
 plt.tight_layout()
-plt.savefig("./death/死亡人數2015-2024.png")
+plt.savefig("./death/死亡人數2015-2025.png")
 plt.show()
 
 all_data_renamed = all_data.copy()
 all_data_renamed.columns = [col for col in all_data.columns]
 # 修改欄位名稱：把「縣市」改為空字串
 all_data_renamed.columns = [""] + list(all_data_renamed.columns[1:])
-all_data_renamed.to_csv("./death/死亡人數2015-2024.csv", index=False, encoding="utf-8-sig")
+all_data_renamed.to_csv("./death/死亡人數2015-2025.csv", index=False, encoding="utf-8-sig")

@@ -2,8 +2,8 @@ import pandas as pd
 
 # 讀取資料
 df_population = pd.read_csv('./total/縣市人口總數-歷年.csv')
-df_birth = pd.read_csv('./born/出生人數2013-2024.csv')
-df_death = pd.read_csv('./death/死亡人數2015-2024.csv')
+df_birth = pd.read_csv('./born/出生人數2013-2025.csv')
+df_death = pd.read_csv('./death/死亡人數2015-2025.csv')
 df_move_in = pd.read_csv('./move/2015-2025縣市人口遷入統計.csv')
 df_move_out = pd.read_csv('./move/2015-2025縣市人口遷出統計.csv')
 
@@ -15,7 +15,7 @@ df_move_in.rename(columns={'Unnamed: 0': '縣市'}, inplace=True)
 df_move_out.rename(columns={'Unnamed: 0': '縣市'}, inplace=True)
 # print(df_move_out)
 # 準備年份
-years = [str(y) for y in range(2015, 2024)]
+years = [str(y) for y in range(2015, 2026)]
 
 # 建立新 DataFrame
 rows = []

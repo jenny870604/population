@@ -10,13 +10,13 @@ import numpy as np
 
 # 資料載入
 df = pd.read_csv("./total/縣市人口總數-歷年.csv")              
-pred_df = pd.read_csv("./predict/2024-人口預測.csv")
+pred_df = pd.read_csv("./predict/2025-人口預測.csv")
 # 讀取對應年份的 .xls 檔案
 file_age = './age/縣市人口按性別及五齡組(63).xls'
 
 # 將資料轉
 df = df.rename(columns={"Unnamed: 0": "縣市"})
-year_columns = [str(y) for y in range(2015, 2025)]
+year_columns = [str(y) for y in range(2015, 2026)]
 df_long = df.melt(id_vars="縣市", value_vars=year_columns, var_name="年份", value_name="總人口")
 
 # 清洗總人口欄位，移除逗號並轉成整數
@@ -34,7 +34,7 @@ root.geometry("1400x850")
 frame = tk.LabelFrame(root, text="", padx=10, pady=10)
 frame.pack(pady=10)
 
-years = [str(y) for y in range(2015, 2025)]
+years = [str(y) for y in range(2015, 2026)]
 cities = ['全台'] + [
     '基隆市', '新北市', '臺北市', '桃園市', '新竹市', '新竹縣', '苗栗縣', '臺中市', '南投縣',
     '彰化縣', '雲林縣', '嘉義縣', '嘉義市', '臺南市', '高雄市', '屏東縣',
@@ -163,13 +163,13 @@ def on_submit():
         # 金字塔圖
         draw_Age(fig,df_age,i,city)
         
-        #2024人口預測
-        if year=='2024':
-            # 取得 2024 年實際值
-            df_2024 = df_long[df_long['年份'] == '2024'][['縣市', '總人口']]
+        #2025人口預測
+        if year=='2025':
+            # 取得 2025 年實際值
+            df_2025 = df_long[df_long['年份'] == '2025'][['縣市', '總人口']]
 
             # 合併資料
-            merged_df = pd.merge(df_2024, pred_df, on='縣市')
+            merged_df = pd.merge(df_2025, pred_df, on='縣市')
             print(merged_df)
 
             data = merged_df[merged_df['縣市'] == city]
@@ -187,7 +187,7 @@ def on_submit():
 
             ax3 = fig.add_subplot(223)
             bars = ax3.bar(labels, values, color=['skyblue', 'orange','green'])
-            ax3.set_title(f'{city}：2024 預測人口（單位：萬人）')
+            ax3.set_title(f'{city}：2025 預測人口（單位：萬人）')
             ax3.set_ylabel('人口數（萬人）')
             ax3.set_ylim(0, max(values) * 1.1)
             ax3.bar_label(bars, fmt='%.2f')
@@ -209,18 +209,18 @@ def on_submit():
         ax2.set_ylabel("人口(萬)")
         ax2.tick_params(axis='x', rotation=45) 
 
-        #2024人口預測
-        if year=='2024':
+        #5人口預測
+        if year=='2025':
             # 處理實際人口
-            df_actual_2024 = df.iloc[:, [0, -1]].copy()
-            df_actual_2024.columns = ['縣市', '實際人口']
+            df_actual_2025 = df.iloc[:, [0, -1]].copy()
+            df_actual_2025.columns = ['縣市', '實際人口']
 
             # 處理預測資料
             df_forecast = pred_df.iloc[:, [0, 1, 3]].copy()
             df_forecast.columns = ['縣市', '模型', '預測人口']
 
             # 合併實際與預測資料
-            df_merge = df_forecast.merge(df_actual_2024, on='縣市', how='inner')
+            df_merge = df_forecast.merge(df_actual_2025, on='縣市', how='inner')
 
             # 計算誤差指標
             df_merge['MAE'] = (df_merge['預測人口'] - df_merge['實際人口']).abs()
@@ -234,7 +234,7 @@ def on_submit():
              # 分別取出預測結果與實際人口
             linear_pred = df_merge[df_merge['模型'] == 'LinearRegression']
             rf_pred = df_merge[df_merge['模型'] == 'RandomForest']
-            actual = df_actual_2024.set_index('縣市').loc[linear_pred['縣市']].reset_index()
+            actual = df_actual_2025.set_index('縣市').loc[linear_pred['縣市']].reset_index()
 
             # 繪圖
             labels = linear_pred['縣市'].tolist()
